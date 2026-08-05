@@ -21,7 +21,79 @@
 	</head>
 
 	<body>
+		<section class="bg-[url('https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/hero/gridBackground.png')] w-full h-180 bg-no-repeat bg-cover bg-center text-sm pb-44">
+			<nav class="flex items-center justify-between p-2 md:px-16 lg:px-24  md:py-6 w-full">
+				
+				<div id="menu" class="max-md:absolute max-md:top-0 max-md:left-0 max-md:w-0 max-md:transition-all max-md:duration-300 max-md:overflow-hidden min-md:h-full max-md:bg-white/50 max-md:backdrop-blur max-md:flex-col max-md:justify-center flex items-center gap-8 font-medium">
+					<a href="#" class="hover:text-gray-600">
+						ATTRACTIVE
+					</a>
+					<a href="#" class="hover:text-gray-600">
+						BLOCKS
+					</a>
+					
+					<a href="#" class="hover:text-gray-600">
+						SEPARATE
+					</a>
+					<a href="#" class="hover:text-gray-600">
+						MESSAGE
+					</a>
+				</div>
+				
+				<button class="hidden md:block bg-gray-800 hover:bg-black text-white px-6 py-3 rounded-full font-medium transition">
+					STARTED
+				</button>
+			</nav>
+			<hr>
+		
+			<h5 class="text-2xl md:text-5xl font-medium max-w-[950px] text-center mx-auto mt-8">
+				Build a page to divide a text
+			</h5>
 
+			<p id="original" class="text-sm md:text-base mx-auto max-w-2xl text-center mt-6 max-md:px-2 h-50 w-150 border border-black-500 rounded-md p-5 ">
+				Focused on finding inner peace, maintaining a positive mindset, and embracing the present moment to carry with you throughout the day. 
+				True peace begins the moment you decide not to let another person or event dictate your emotions.  
+				Remember to breathe deeply, let go of the things you cannot control, and focus entirely on the beautiful moments happening right now. 
+			</p>
+			
+			<br><br>
+			<div class="mx-auto w-full flex items-center justify-center gap-3 mt-4">
+				<input id="input" type="number" class="bg-slate-800 bg-white text-black px-6 py-3 rounded-full font-medium transition">  </input>
+				<button id="press" class="flex items-center gap-2 border  hover:border-black-500 rounded-full px-6 py-3">
+					PRESS
+				</button>
+			</div>
+			
+			<div id="divide" class="flex items-center gap-2 border border-black-300 hover:border-slate-400/70 rounded-half w-250 h-40 mx-auto px-4 py-2 mt-17 ">
+			
+			</div> 
+		</section>
+		
+		<script>
+			function press() {
 
+				let originaltext = document.getElementById("original").innerText;
+				let string = originaltext.split(" ");
+				let input = document.getElementById("input").value;
+
+				document.getElementById("divide").innerHTML = "";
+
+				let count = parseInt(string.length / input);
+				let k = 0;
+
+				for (let i = 0; i < input; i++) {
+
+					let text = "";
+
+					for (let j = 0; j < count && k < string.length; j++) {
+						text += string[k] + " ";
+						k++;
+					}
+
+					document.getElementById("divide").innerHTML += "<p>" + text + "</p>";
+				}
+			}
+		</script>
 	</body>
 </html>
+
