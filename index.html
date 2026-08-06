@@ -71,12 +71,16 @@
 		
 		<script>
 			function press() {
-
-				let originaltext = document.getElementById("original").innerText;
+				let originaltext = document.getElementById('original').value;
 				let string = originaltext.split(" ");
-				let input = document.getElementById("input").value;
-
-
+				let input = document.getElementById('input').value;
+				
+				let divide = document.getElementById('divide').innerHTML;
+				
+				
+				let separate = (string.length / input);
+				
+			}
 		</script>
 	</body>
 </html>
