@@ -65,7 +65,8 @@
 			</div> 
 		</section>
 		
-		<!--<script>
+	<!-- for normal text-->	
+	<!--<script>
 			function press() {
 				let originaltext = document.getElementById('original').value;
 				let string = originaltext.split(" ");
@@ -90,32 +91,10 @@
 			}
 		</script>-->
 		
-		<!--<script>
-			function press() {
-				let originaltext = document.getElementById("original").value;
-				let string = originaltext.split(" ");
-				let input = document.getElementById("input").value;
-				
-				let divide = document.getElementById("divide");
-				divide.innerHTML = "";
-
-				let separate = (string.length / input);
-				let k = 0;
-
-				for (let i = 0; i < input; i++) {
-					let text = string.slice(k , separate+k);
-
-					divide.innerHTML += "<div class='border p-2 m-2'>" + text + "</div>";
-					k += separate;
-				}
-
-				while (k < string.length) {
-					divide.innerHTML += string[k] + " ";
-					k++;
-				}
-			}
-		</script> -->
 		
+		
+		
+		<!-- for user input  -->
 		<script>
 			function press() {
 				let originaltext = document.getElementById("original").value;
@@ -136,11 +115,6 @@
 				}
 			}
 		</script>
-				
-		
-		
-		
-
 	</body>
 </html>
 
