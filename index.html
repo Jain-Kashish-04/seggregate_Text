@@ -65,20 +65,20 @@
 			</div> 
 		</section>
 		
-		<script>
+		<!--<script>
 			function press() {
 				let originaltext = document.getElementById('original').value;
 				let string = originaltext.split(" ");
 				let input = document.getElementById('input').value;
 				let divide = document.getElementById('divide');
 					divide.innerHTML = "";
-				let separate = (string.length / input);	
+				let separate = (string.length / input);
 				let k = 0;
 
 				for (let i = 0; i < input ; i++){
-					let text = ""; 
+					let text = "";
 					for (let j = 0; j < separate && k < string.length ; j++){
-						text += string[k] + " " ;					
+						text += string[k] + " " ;
 						k++;
 					}
 					divide.innerHTML += "<div class='border p-2 m-2'>" + text + "</div>";
@@ -88,7 +88,59 @@
 					k++;
 				}
 			}
+		</script>-->
+		
+		<!--<script>
+			function press() {
+				let originaltext = document.getElementById("original").value;
+				let string = originaltext.split(" ");
+				let input = document.getElementById("input").value;
+				
+				let divide = document.getElementById("divide");
+				divide.innerHTML = "";
+
+				let separate = (string.length / input);
+				let k = 0;
+
+				for (let i = 0; i < input; i++) {
+					let text = string.slice(k , separate+k);
+
+					divide.innerHTML += "<div class='border p-2 m-2'>" + text + "</div>";
+					k += separate;
+				}
+
+				while (k < string.length) {
+					divide.innerHTML += string[k] + " ";
+					k++;
+				}
+			}
+		</script> -->
+		
+		<script>
+			function press() {
+				let originaltext = document.getElementById("original").value;
+				let input = document.getElementById("input").value;
+
+				let divide = document.getElementById("divide");
+				divide.innerHTML = "";
+
+				let separate = originaltext.length / input;
+				let k = 0;
+
+				for (let i = 0; i < input; i++) {
+					let text = originaltext.slice(k, separate + k);
+
+					divide.innerHTML += "<div class='border p-2 m-2'>" + text + "</div>";
+
+					k += separate;
+				}
+			}
 		</script>
+				
+		
+		
+		
+
 	</body>
 </html>
 
